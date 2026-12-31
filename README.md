@@ -6,7 +6,7 @@ This page tells you which category each of your courses counts towards and how m
 
 You drag a bookmark from the page to your bookmarks bar and click it while you're logged in to IMS. It reads your transcript and your MY Courses pages and passes the course rows to the results page inside your browser. The code is in `bookmarklet.js`. It leaves out your name, roll number and date of birth, and it doesn't change anything in IMS. You can also copy and paste the same pages yourself.
 
-It's a static page with no server or analytics. Your courses are forgotten when you close the tab.
+It's a static page with no server of its own. Your courses stay in your browser and are forgotten when you close the tab. Google Analytics counts visits to the live site (see `analytics.js`), but it isn't sent any courses or grades.
 
 ## How courses get their category
 
