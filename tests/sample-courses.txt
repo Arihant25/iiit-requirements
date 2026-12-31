@@ -1,0 +1,16 @@
+Action	Student Code	Student Name	Course Code	Course Name	Course Status	Course Type	Grade	Final Absents	
+	1992000934	Luna Lovegood	CS4.302	Crystal Ball Visualisation	APPROVED	Stream Foundation	B	0	
+	1992000934	Luna Lovegood	CS7.303	Parseltongue Signal Analysis	APPROVED	Stream Foundation	A-	0	
+	1992000934	Luna Lovegood	CS4.406	Pensieve Retrieval and Extraction	APPROVED	Bouquet-AI	A-	0	
+	1992000934	Luna Lovegood	HS2.201	History of Magic	APPROVED	HSS Elective	B	0	
+	1992000934	Luna Lovegood	SC4.411	Care of Magical Creatures	APPROVED	Science Elective	A	0	
+	1992000934	Luna Lovegood	CS9.429	Design for House-Elf Welfare	APPROVED	CS Elective	A	0	
+	1992000934	Luna Lovegood	CS6.401	Broomstick Engineering	APPROVED	Bouquet Systems	B	0	
+	1992000934	Luna Lovegood	PD2.501	Marketing at Weasleys' Wizard Wheezes	APPROVED	Open Elective	A	0	
+	1992000934	Luna Lovegood	CL3.408	Applications of Talking Hats	APPROVED	Stream Elective	A-	0	
+	1992000934	Luna Lovegood	HS8.304	The Wizarding City	APPROVED	HSS Elective	B	0	
+	1992000934	Luna Lovegood	CS7.501	Advanced Parseltongue	APPROVED	Bouquet-AI	B	0	
+	1992000934	Luna Lovegood	CG1.403	Memory Charms	APPROVED	Open Elective	A-	0	
+	1992000934	Luna Lovegood	HS0.203a	Ethics of Time-Turners	APPROVED	Program Core	A	0	
+	1992000934	Luna Lovegood	CS8.401	Principles of Secret Keeping	APPROVED	Bouquet-Theory		0	
+	1992000934	Luna Lovegood	CS8.403	Hogwarts and Network Security	APPROVED	Stream Elective		0	

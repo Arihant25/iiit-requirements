@@ -153,9 +153,7 @@
     Electronics: { codes: ["EC2.401", "CG5.405", "EC2.408", "EC4.404"], name: /analog ic design|digital vlsi design|mechatronics? system/i },
     Communications: { codes: ["EC5.407", "EC5.406", "EC5.410", "EC5.411"], name: /^wireless communications|signal detection and est|^information theory$|modern coding theory/i },
   };
-  // Non-EC courses listed as ECE stream electives.
-  const ECE_OTHER = /statistical methods in ai|digital image processing|computer vision|optimi[sz]ation methods|mobile robotics|robotics|topics in (deep learning|ml|machine learning)|speech signal|medical image|time.frequency|hardware for ai|advanced computer architecture|quantum error/i;
 
-  const api = { BRANCHES, LABELS, WORKSHOPS, BOUQUETS, ECE_STARS, ECE_OTHER };
+  const api = { BRANCHES, LABELS, WORKSHOPS, BOUQUETS, ECE_STARS };
   if (typeof module !== "undefined") module.exports = api; else root.REQ = api;
 })(this);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What's left to graduate? IIIT Hyderabad</title>
-<meta name="description" content="Paste your IMS transcript to see how many credits you still need in each category to graduate from IIIT Hyderabad.">
+<meta name="description" content="See how many credits you still need in each category to graduate from IIIT Hyderabad.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -18,26 +18,44 @@
 </svg>
 
 <main id="start">
-  <div class="intro">
-    <h1>What do you still need to graduate?</h1>
-    <p class="lede">Paste your IMS transcript here and this page will sort your courses into categories and work out how many credits you still need in each one.</p>
-    <ol class="steps">
-      <li>Open <a href="https://ims.iiit.ac.in" target="_blank" rel="noopener">ims.iiit.ac.in</a> and go to <b>My Transcript</b> under <b>My IIITH</b>.</li>
-      <li>Click somewhere on the transcript and press <kbd>Ctrl</kbd> <kbd>A</kbd> then <kbd>Ctrl</kbd> <kbd>C</kbd> to copy all of it.</li>
-      <li>Come back to this tab and press <kbd>Ctrl</kbd> <kbd>V</kbd>.</li>
-    </ol>
-    <label class="pick">Your branch <select id="branch"></select></label>
-    <label class="sr" for="box">Transcript text</label>
-    <textarea id="box" placeholder="Paste your transcript here" spellcheck="false" autocomplete="off"></textarea>
-    <p id="error" class="error" role="alert" hidden></p>
-    <p class="fine">This site has no server, so your grades never leave your browser. If you just want to look around, you can <button class="link" id="try">load a Hogwarts student's transcript</button>.</p>
+  <div class="way">
+    <div class="intro">
+      <h1>What do you still need to graduate?</h1>
+      <p class="lede">See which category each of your courses counts towards and how many credits you still need in each one.</p>
+      <p id="status" class="status" role="status" hidden>Reading your courses from IMS. This takes a few seconds.</p>
+      <p id="error" class="error" role="alert" hidden></p>
+      <ol class="steps">
+        <li>Drag this button to your bookmarks bar. If you can't see the bar, press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd>.
+          <a id="bookmark" class="bookmark" draggable="true">What's left?</a></li>
+        <li>Open <a href="https://ims.iiit.ac.in" target="_blank" rel="noopener">ims.iiit.ac.in</a> and log in.</li>
+        <li>Click the bookmark. Your results will open in a new tab.</li>
+      </ol>
+      <p class="fine">The bookmark reads your transcript and your MY Courses pages, and passes them to this page inside your browser. Your name and roll number are left out and nothing is uploaded. You can <a href="https://github.com/Arihant25/iiit-requirements/blob/main/bookmarklet.js">read its code</a> or <button class="link" id="try">look at a student's results</button> first.</p>
+    </div>
+    <figure class="video">
+      <video controls muted playsinline preload="metadata" poster="assets/bookmark.jpg" width="1600" height="984" aria-label="Screen recording of the three steps above">
+        <source src="assets/bookmark.mp4" type="video/mp4">
+      </video>
+    </figure>
   </div>
-  <figure class="video">
-    <video controls muted playsinline preload="metadata" poster="assets/how-to.jpg" width="1600" height="874" aria-label="Screen recording of the three steps above">
-      <source src="assets/how-to.mp4" type="video/mp4">
-    </video>
-    <figcaption>Here's what that looks like with a made-up student's transcript.</figcaption>
-  </figure>
+  <details id="byhand" class="alt">
+    <summary>Do it yourself without the bookmark</summary>
+    <div class="way">
+      <div>
+        <ol class="steps">
+          <li>In IMS, open <b>My Transcript</b> under <b>My IIITH</b>. Click on the transcript, press <kbd>Ctrl</kbd> <kbd>A</kbd> then <kbd>Ctrl</kbd> <kbd>C</kbd>, and paste it here with <kbd>Ctrl</kbd> <kbd>V</kbd>.</li>
+          <li>The transcript doesn't say which category your electives are in, so this page will list them by semester. For each semester, you can copy that semester's <b>MY Courses</b> page in the same way or choose the categories yourself.</li>
+        </ol>
+        <label class="sr" for="box">Transcript text</label>
+        <textarea id="box" placeholder="Paste your transcript here" spellcheck="false" autocomplete="off"></textarea>
+      </div>
+      <figure class="video">
+        <video controls muted playsinline preload="none" poster="assets/by-hand.jpg" width="1600" height="984" aria-label="Screen recording of copying the pages by hand">
+          <source src="assets/by-hand.mp4" type="video/mp4">
+        </video>
+      </figure>
+    </div>
+  </details>
 </main>
 
 <main id="result" hidden>
@@ -51,28 +69,26 @@
       <button id="reset" class="btn">Start over</button>
     </div>
   </header>
-  <div class="columns">
-    <div class="report">
-      <p id="note" class="note" hidden></p>
-      <section id="summary"></section>
-      <ul class="legend" aria-label="Key">
-        <li><span class="chip todo"><svg><use href="#i-todo"/></svg></span>Still to take</li>
-        <li><span class="chip now"><svg><use href="#i-now"/></svg></span>In progress</li>
-        <li><span class="chip done"><svg><use href="#i-done"/></svg></span>Done</li>
-      </ul>
-      <section id="electives"></section>
-      <section id="core"></section>
-      <section id="projects"></section>
-      <section id="checks"></section>
-      <section id="extra"></section>
-      <section id="exact" class="exact"></section>
-    </div>
-    <aside class="source" aria-label="Official requirements">
-      <h2>Official requirements</h2>
+  <div class="report">
+    <p id="note" class="note" hidden></p>
+    <section id="sort" class="sort"></section>
+    <section id="summary"></section>
+    <ul class="legend" aria-label="Key">
+      <li><span class="chip todo"><svg><use href="#i-todo"/></svg></span>Still to take</li>
+      <li><span class="chip now"><svg><use href="#i-now"/></svg></span>In progress</li>
+      <li><span class="chip done"><svg><use href="#i-done"/></svg></span>Done</li>
+    </ul>
+    <section id="electives"></section>
+    <section id="core"></section>
+    <section id="projects"></section>
+    <section id="checks"></section>
+    <section id="extra"></section>
+    <details id="source" class="source">
+      <summary>See the official requirement PDFs</summary>
       <div id="tabs" class="tabs"></div>
       <iframe id="pdf" title="Official requirements PDF"></iframe>
       <p class="fine"><a id="pdflink" target="_blank" rel="noopener">Open this PDF in a new tab</a></p>
-    </aside>
+    </details>
   </div>
 </main>
 

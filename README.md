@@ -2,13 +2,17 @@
 
 https://arihant25.github.io/iiit-requirements/
 
-Paste your IMS transcript and this page tells you which category each of your courses counts towards and how many credits you still need in each one. It works for CSE, CSD, ECE, ECD, CND, CLD, CHD, CGD, LCD and LED at IIIT Hyderabad.
+This page tells you which category each of your courses counts towards and how many credits you still need in each one. It works for CSE, CSD, ECE, ECD, CND, CLD, CHD, CGD, LCD and LED at IIIT Hyderabad.
 
-It's a static page with no server or analytics. Your transcript is read in the browser and forgotten when you close the tab.
+You drag a bookmark from the page to your bookmarks bar and click it while you're logged in to IMS. It reads your transcript and your MY Courses pages and passes the course rows to the results page inside your browser. The code is in `bookmarklet.js`. It leaves out your name, roll number and date of birth, and it doesn't change anything in IMS. You can also copy and paste the same pages yourself.
+
+It's a static page with no server or analytics. Your courses are forgotten when you close the tab.
 
 ## How courses get their category
 
-IMS transcripts don't say which category a course was registered under. Core courses are matched by name and then by course code. Electives are guessed from the course code and the bouquet lists in the curriculum handbook, and you can click any elective to move it. If you also paste the "Category wise Credits Total" table from IMS (under Academics, My Courses), the electives are rearranged to match those totals.
+Core courses are matched by name and then by course code. Projects, seminars and the thesis are recognised by name. Every other course uses the "Course Type" you registered it under, which IMS shows on the MY Courses page. Many courses can count in more than one category, so if there's no course type, or it doesn't match a category in your branch, the page asks you instead of guessing.
+
+If IMS changes its pages, the bookmark may stop working. Fixing it means updating `bookmarklet.js`, and people who already have the bookmark will need to drag it again.
 
 ## Changing the requirements
 
