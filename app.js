@@ -19,7 +19,7 @@
 
   function courseSlot(c, r, here) {
     const targets = [
-      ...r.buckets.filter((b) => !b.project).map((b) => [b.id, b.label[0]]),
+      ...r.buckets.map((b) => [b.id, b.label[0]]),
       ...r.core.filter((k) => !k.course).map((k) => ["core:" + k.i, "Counts as " + k.name]),
       ["none", "Does not count"],
     ];
@@ -77,7 +77,7 @@
     const sems = new Map();
     for (const c of r.unsorted) sems.set(c.sem, [...(sems.get(c.sem) || []), c]);
     const targets = [
-      ...r.buckets.filter((b) => !b.project).map((b) => [b.id, b.label[0]]),
+      ...r.buckets.map((b) => [b.id, b.label[0]]),
       ...r.core.filter((k) => !k.course).map((k) => ["core:" + k.i, "Counts as " + k.name]),
       ["none", "Does not count"],
     ].map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");

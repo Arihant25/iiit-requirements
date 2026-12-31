@@ -5,7 +5,9 @@
   const GRADE = { A: 10, "A-": 9, B: 8, "B-": 7, C: 6, "C-": 5, D: 4 };
   const isPass = (g) => g === "P" || g in GRADE;
   const PROJECT_BUCKETS = new Set(["btp", "hons", "summer", "seminar", "thesis"]);
-  const REPEATABLE = /seminar|thesis$|independent study|^project/i;
+  // IMS calls the thesis "MS/PhD Thesis-8 Credits" and the like. The thesis workshops are separate.
+  const isThesis = (c) => (/\bthesis\b/i.test(c.name) && !/proposal|writing|workshop/i.test(c.name)) || /9\.605$/.test(c.code);
+  const isRepeatable = (c) => isThesis(c) || /seminar|independent study|^project/i.test(c.name) || /9\.600$/.test(c.code);
 
   function parseTranscript(text) {
     const out = { branch: null, cgpa: null, courses: [] };
@@ -51,14 +53,16 @@
     if (/honou?rs project/i.test(n)) return first("hons");
     if (/summer project/i.test(n)) return first("summer");
     if (/\bBTP\b|b\.?\s?tech\.? project/i.test(n)) return first("btp");
-    if (/seminar/i.test(n) && c.cr <= 1) return first("seminar");
-    if (/^thesis\b(?!.*proposal)/i.test(n) || /9\.605$/.test(c.code)) return first("thesis");
+    if (/9\.600$/.test(c.code) || /(institute|ccnsb) seminar/i.test(n) || (/seminar/i.test(n) && c.cr <= 1)) return first("seminar");
+    if (isThesis(c)) return first("thesis");
     return null;
   }
 
   // Which requirement an IMS "Course Type" counts towards. Returns null when the label doesn't settle it, and the student is asked.
   function typeToBucket(type, c, branch, has) {
     const first = (...ids) => ids.find((id) => has.has(id)) || null;
+    if (/thesis/i.test(type)) return first("thesis");
+    if (/seminar/i.test(type)) return first("seminar");
     if (/bouquet/i.test(type)) return first("bouquet", "cs");
     if (/^ec-/i.test(type)) return first("ece");
     if (/^open elec/i.test(type)) return first("open");
@@ -86,7 +90,7 @@
     // One live attempt per course; a failed attempt only matters if nothing replaced it.
     const best = new Map(), order = { done: 0, now: 1, failed: 2 };
     for (const c of transcript.courses) {
-      const key = REPEATABLE.test(c.name) ? c.code + "#" + c.id : c.code;
+      const key = isRepeatable(c) ? c.code + "#" + c.id : c.code;
       const prev = best.get(key);
       if (!prev || order[c.status] < order[prev.status]) best.set(key, c);
     }

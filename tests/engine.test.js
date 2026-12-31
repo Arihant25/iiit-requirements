@@ -70,6 +70,21 @@ test("reads only live rows from MY Courses, and ignores transcripts", () => {
   assert.equal(E.parseTypes(sample), null);
   assert.deepEqual(E.parseTypes("Course Type\nx\tCS1.1\tA\tREJECTED\tOpen Elective\nx\tCS1.2\tB\tPENDING\tOpen Elective"), [{ code: "CS1.2", name: "B", type: "Open Elective" }]);
 });
+test("thesis and seminar count under the names and labels IMS uses", () => {
+  const rows = ["CS9.701\tMS/PhD Thesis-8 Credits\t8\tP", "CS9.702\tMS/PhD Thesis-4 Credits\t4", "CS9.702\tMS/PhD Thesis-4 Credits\t4", "OC9.600\tInstitute Seminar\t2\tP"];
+  for (const code of Object.keys(BRANCHES).filter((x) => BRANCHES[x].dual)) {
+    const u = E.parseTranscript(`B.Tech -- ${code}\nMonsoon, 2025\n${rows.join("\n")}`);
+    for (const types of [[], [{ code: "CS9.701", type: "Thesis" }, { code: "CS9.702", type: "Thesis" }, { code: "OC9.600", type: "Seminar" }]]) {
+      const r = E.evaluate(u, code, { types }), b = by(r);
+      assert.deepEqual(r.unsorted, [], code);
+      assert.deepEqual([b.thesis.done, b.thesis.now, b.thesis.left, b.seminar.left], [8, 8, 8, 0], code);
+    }
+  }
+  const v = E.parseTranscript("B.Tech -- ECD\nMonsoon, 2025\nEC9.800\tResearch Talks\t1\tP\nHS2.500\tSeminar in Philosophy\t4\tA");
+  const r = E.evaluate(v, "ECD", { types: [{ code: "EC9.800", type: "Seminar" }, { code: "HS2.500", type: "HSS Elective" }] });
+  assert.equal(by(r).seminar.done, 1); assert.equal(by(r).hss.done, 4);
+  assert.equal(E.evaluate(E.parseTranscript("B.Tech -- ECD\nMonsoon, 2025\nOC4.201\tThesis Proposal Writing Workshop\t0\tP"), "ECD").workshops[2].course.status, "done");
+});
 test("overrides move a course", () => {
   const c = t.courses.find((x) => x.code === "CG1.403");
   const r = E.evaluate(t, "CSD", { overrides: { [c.id]: "sci" } });
