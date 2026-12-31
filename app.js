@@ -177,7 +177,7 @@
   // The bookmark opens this page from IMS and sends the course rows over.
   const IMS = "https://ims.iiit.ac.in";
   $("bookmark").addEventListener("click", (e) => { e.preventDefault(); fail("Drag this button to your bookmarks bar, then click it there while you have IMS open."); });
-  fetch("bookmarklet.js").then((r) => r.text()).then((code) => {
+  fetch("bookmarklet.js", { cache: "no-cache" }).then((r) => r.text()).then((code) => {
     $("bookmark").href = "javascript:" + encodeURIComponent(code.replace(/^\/\*[^]*?\*\/\s*/, "").replace("__SITE__", location.origin + location.pathname));
   });
   if (location.hash === "#ims" && window.opener) {

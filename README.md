@@ -20,6 +20,8 @@ Everything is in `data.js`, and the PDFs it was copied from are in `pdfs/`. The 
 
     node --test tests/
 
+When you change a script or the stylesheet, raise the `?v=` number on its link in `index.html` so that returning visitors get the new file.
+
 To run the site locally, use `python -m http.server` and open http://localhost:8000.
 
 This isn't an official degree audit. Check with the Academic Office before relying on it. The PDFs belong to IIIT Hyderabad.
