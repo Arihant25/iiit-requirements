@@ -149,7 +149,7 @@
   }
 
   function addTypes(rows) {
-    if (!rows.length) return fail("I couldn't find any courses in what you pasted. Try clicking on the list of courses in MY Courses before you press Ctrl A.");
+    if (!rows.length) return fail("I couldn't find any courses in what you pasted. Try clicking on the list of courses in MY Courses before you press " + (mac ? "Cmd" : "Ctrl") + " A.");
     if (!transcript) return fail("That's a MY Courses page. Paste your transcript first and then paste this again.");
     const before = Engine.evaluate(transcript, branch, { types, overrides }).unsorted;
     types = types.concat(rows);
@@ -164,7 +164,7 @@
     const pasted = Engine.parseTypes(text);
     if (pasted) return addTypes(pasted);
     const parsed = Engine.parseTranscript(text);
-    if (!parsed.courses.length) return fail("I couldn't find any courses in what you pasted. Try clicking on the transcript itself in IMS before you press Ctrl A.");
+    if (!parsed.courses.length) return fail("I couldn't find any courses in what you pasted. Try clicking on the transcript itself in IMS before you press " + (mac ? "Cmd" : "Ctrl") + " A.");
     if (!BRANCHES[parsed.branch]) return fail(parsed.branch ? `Your transcript says ${parsed.branch}, and this page doesn't have the requirements for that branch yet.` : "I couldn't find your branch in what you pasted. Make sure you copy the whole transcript, including the line with B.Tech in it.");
     branch = parsed.branch;
     transcript = parsed; types = rows; overrides = {}; source = null;
@@ -219,5 +219,9 @@
     overrides[id] = e.target.value; render();
     (next ? $(next) : document.querySelector(`[data-course="${id}"]`))?.focus({ preventScroll: true });
   });
-  if (mac) macKeys(document);
+  if (mac) {
+    macKeys(document);
+    // The videos were recorded on Windows, so their key overlays say Ctrl.
+    document.querySelectorAll(".mac-note").forEach((n) => { n.hidden = false; });
+  }
 })();
