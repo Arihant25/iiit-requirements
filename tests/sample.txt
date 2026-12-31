@@ -1,0 +1,81 @@
+
+TRANSCRIPT
+Name: Luna Lovegood
+Roll Number: 1992000934	Date of Birth: 13-02-1981
+B.Tech -- CSD (In Progress)
+Code	Course Name	Credits	Grade
+Monsoon, 2023
+MA5.101	Arithmancy	4	A-
+CS0.101	Charms	5	A
+EC2.101	Potions	5	C
+MA4.101	Ancient Runes	4	B
+OC2.101	Frog Choir-1	2	P
+OC3.101	Defence Against the Dark Arts-1	2	P
+OC1.101	Quidditch-1	1	P
+SGPA : 7.91	CGPA : 7.91
+Code	Course Name	Credits	Grade
+Spring, 2024
+OC2.102	Frog Choir-2	 2	P
+CS2.201	Magical Architecture and Moving Staircases	 4	B
+CS1.201	Transfiguration	 5	A-
+CS3.303	Introduction to Enchanted Objects	 3	A
+CS6.201	Introduction to Wandwork	 2	A
+MA2.101	Advanced Arithmancy	 4	B-
+OC1.102	Quidditch-2	 1	P
+SGPA : 8.5	CGPA : 8.19
+Monsoon, 2024
+CS1.301	Spell Analysis and Design	4	B
+CS1.302	Theory of Self-Moving Portraits	2	A-
+CS4.301	Restricted Section Studies	2	A
+EC3.202	Remembrall Workshop	3	A
+CS3.301	Floo Networks and Owl Post	4	B-
+MA6.101	Divination	4	F
+SC1.110	Herbology I	4	A
+OC1.103	Quidditch-3	1	P
+SGPA : 7.13	CGPA : 7.85
+Spring, 2025
+CS4.302	Crystal Ball Visualisation	 2	B
+CS7.303	Parseltongue Signal Analysis	 2	A-
+OC3.102	Defence Against the Dark Arts-2	 2	P
+SC1.111	Herbology II	 4	A-
+OC1.104	Quidditch-4	 1	P
+CS7.301	Legilimency and Learning	 4	B
+CS6.301	Design of Marauder's Maps	 4	A
+HS8.102	Introduction to Muggle Studies	 4	A
+SGPA : 9.1	CGPA : 8.13
+Monsoon, 2025
+CS9.404	CSE-Summer Project 1	4	P
+CS9.302	CSE-Honours Project 1	2	A
+MA6.101	Divination	4	B-
+CS4.406	Pensieve Retrieval and Extraction	4	A-
+HS2.201	History of Magic	4	B
+SC4.411	Care of Magical Creatures	4	A
+CS9.429	Design for House-Elf Welfare	4	A
+SGPA : 8.73	CGPA : 8.27
+Spring, 2026
+CS9.303	CSE-Honours Project 2	 2	A-
+CS6.401	Broomstick Engineering	 4	B
+PD2.501	Marketing at Weasleys' Wizard Wheezes	 4	A
+CL3.408	Applications of Talking Hats	 4	A-
+HS8.304	The Wizarding City	 4	B
+SGPA : 8.78	CGPA : 8.36
+Monsoon, 2026
+CS9.405	CSE-Summer Project 2	4	P
+CS9.402	CSE-Honours Project 3	2	A
+CS7.501	Advanced Parseltongue	4	B
+CG1.403	Memory Charms	4	A-
+HS0.203a	Ethics of Time-Turners	2	A
+OC4.101	Technical Writing Workshop	0	P
+SGPA : 8.92	CGPA : 8.42
+Spring, 2027
+CS8.401	Principles of Secret Keeping	 4	
+CS8.403	Hogwarts and Network Security	 4	
+OC9.600	Institute Seminar	 1	
+CS9.403	CSE-Honours Project 4	 2	
+SGPA :	CGPA : 8.42
+
+
+* End of Record*
+
+
+**This is a computer generated transcript and not for official use

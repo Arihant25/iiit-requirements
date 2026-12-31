@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's left to graduate? IIIT Hyderabad</title>
+<meta name="description" content="Paste your IMS transcript to see how many credits you still need in each category to graduate from IIIT Hyderabad.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-done" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 5"/></symbol>
+  <symbol id="i-now" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2 1.3"/></symbol>
+  <symbol id="i-todo" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 16 16"><path d="M4 2h5l3 3v9H4zM9 2v3h3"/></symbol>
+</svg>
+
+<main id="start">
+  <div class="intro">
+    <h1>What do you still need to graduate?</h1>
+    <p class="lede">Paste your IMS transcript here and this page will sort your courses into categories and work out how many credits you still need in each one.</p>
+    <ol class="steps">
+      <li>Open <a href="https://ims.iiit.ac.in" target="_blank" rel="noopener">ims.iiit.ac.in</a> and go to <b>My Transcript</b> under <b>My IIITH</b>.</li>
+      <li>Click somewhere on the transcript and press <kbd>Ctrl</kbd> <kbd>A</kbd> then <kbd>Ctrl</kbd> <kbd>C</kbd> to copy all of it.</li>
+      <li>Come back to this tab and press <kbd>Ctrl</kbd> <kbd>V</kbd>.</li>
+    </ol>
+    <label class="pick">Your branch <select id="branch"></select></label>
+    <label class="sr" for="box">Transcript text</label>
+    <textarea id="box" placeholder="Paste your transcript here" spellcheck="false" autocomplete="off"></textarea>
+    <p id="error" class="error" role="alert" hidden></p>
+    <p class="fine">This site has no server, so your grades never leave your browser. If you just want to look around, you can <button class="link" id="try">load a Hogwarts student's transcript</button>.</p>
+  </div>
+  <figure class="video">
+    <video controls muted playsinline preload="metadata" poster="assets/how-to.jpg" width="1600" height="874" aria-label="Screen recording of the three steps above">
+      <source src="assets/how-to.mp4" type="video/mp4">
+    </video>
+    <figcaption>Here's what that looks like with a made-up student's transcript.</figcaption>
+  </figure>
+</main>
+
+<main id="result" hidden>
+  <header class="top">
+    <div>
+      <h1 id="headline" tabindex="-1"></h1>
+      <p id="subline" class="lede"></p>
+      <p id="programme" class="fine"></p>
+    </div>
+    <div class="controls">
+      <button id="reset" class="btn">Start over</button>
+    </div>
+  </header>
+  <div class="columns">
+    <div class="report">
+      <p id="note" class="note" hidden></p>
+      <section id="summary"></section>
+      <ul class="legend" aria-label="Key">
+        <li><span class="chip todo"><svg><use href="#i-todo"/></svg></span>Still to take</li>
+        <li><span class="chip now"><svg><use href="#i-now"/></svg></span>In progress</li>
+        <li><span class="chip done"><svg><use href="#i-done"/></svg></span>Done</li>
+      </ul>
+      <section id="electives"></section>
+      <section id="core"></section>
+      <section id="projects"></section>
+      <section id="checks"></section>
+      <section id="extra"></section>
+      <section id="exact" class="exact"></section>
+    </div>
+    <aside class="source" aria-label="Official requirements">
+      <h2>Official requirements</h2>
+      <div id="tabs" class="tabs"></div>
+      <iframe id="pdf" title="Official requirements PDF"></iframe>
+      <p class="fine"><a id="pdflink" target="_blank" rel="noopener">Open this PDF in a new tab</a></p>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <p>This was made by a student and isn't an official degree audit, so please check with the Academic Office before you rely on it. The requirement PDFs were downloaded from <a href="https://intranet.iiit.ac.in/offices/default/offices_x?office=Academic+Office">the intranet</a> and <a href="https://www.iiit.ac.in/dual-degree/">iiit.ac.in</a> in December 2026. The code is <a href="https://github.com/Arihant25/iiit-requirements">on GitHub</a>.</p>
+</footer>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
